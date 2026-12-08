@@ -564,7 +564,7 @@
               </div>
               <div class="modal-actions">
                 <button class="btn primary" id="seat-shuffle" type="button">シャッフル</button>
-                <button class="btn" id="seat-pick" type="button">順番に選ぶ</button>
+                <button class="btn" id="seat-pick" type="button">リセット</button>
                 <button class="btn" id="seat-close" type="button">閉じる</button>
               </div>
             </div>
@@ -2132,7 +2132,7 @@ function renderSeat(){
   });
   const pickArea = document.getElementById("seat-pick-area");
   pickArea.hidden = !seatPicking;
-  document.getElementById("seat-pick").textContent = seatPicking ? "選び直す" : "順番に選ぶ";
+  document.getElementById("seat-pick").textContent = "リセット";
   if (seatPicking) {
     const ws = SEAT_WINDS.slice(0, playerCount).join("・");
     document.getElementById("seat-pick-note").textContent =
