@@ -853,6 +853,27 @@
               <li><strong>点数：</strong>子のロンは放銃した人が全額、ツモは親が多く・子が少なく支払います。親のあがりは子の1.5倍で、ツモは全員が同額を支払います。詳しくは「点数表」タブの早見表を見てください。</li>
             </ul>
           </div>
+
+          <h2>半荘終了後の精算（ウマと返し点）</h2>
+          <div class="card">
+            <ul class="rule-list">
+              <li><strong>ウマ：</strong>半荘が終わったとき、順位に応じて素点に加減する順位点のことです。最終順位に重みを付けるためのもので、「10-30」と書いた場合、1位は＋30、2位は＋10、3位は−10、4位は−30となります（数字は1,000点を1とするポイント）。素点だけでは僅差になりやすい順位争いを、はっきりした差に変える役割があります。</li>
+              <li><strong>返し点：</strong>プラス・マイナスを計算する基準になる点数です。例えば「30,000点返し」なら、30,000点をちょうど0として、それを超えた分がプラス、足りない分がマイナスになります。実際の計算では（持ち点 − 返し点）÷ 1,000 を四捨五入したものが素点です。</li>
+              <li><strong>オカ：</strong>持ち点と返し点の差額の合計で、1位にまとめて加算されます。25,000点持ち・30,000点返しなら、1人あたり5,000点 × 4人分 ＝ 20,000点分、つまり＋20ポイントが1位に入ります。</li>
+            </ul>
+            <p style="margin:12px 0 0; font-size:.9rem;"><strong>例：Mリーグの設定</strong>（四人麻雀）</p>
+            <table class="rule-table">
+              <thead><tr><th>項目</th><th class="num">1位</th><th class="num">2位</th><th class="num">3位</th><th class="num">4位</th></tr></thead>
+              <tbody>
+                <tr><th>持ち点</th><td colspan="4">25,000点</td></tr>
+                <tr><th>返し点</th><td colspan="4">30,000点</td></tr>
+                <tr><th>ウマ（10-30）</th><td class="num">+30</td><td class="num">+10</td><td class="num">−10</td><td class="num">−30</td></tr>
+                <tr><th>オカ</th><td class="num">+20</td><td class="num">―</td><td class="num">―</td><td class="num">―</td></tr>
+                <tr><th>順位点（ウマ＋オカ）</th><td class="num">+50</td><td class="num">+10</td><td class="num">−10</td><td class="num">−30</td></tr>
+              </tbody>
+            </table>
+            <p class="note" style="margin:8px 0 0;">このアプリの初期設定（四人麻雀）も、ウマ10-30・25,000点持ち・30,000点返しで、Mリーグと同じ設定になっています。「点数精算」タブで変更できます。</p>
+          </div>
         </div>
 
         <div class="rule-sec" id="rules-fu">
