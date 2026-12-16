@@ -458,7 +458,7 @@
       .rev-table td.ng { color: var(--muted); }
 
       /* ---------- ルール ---------- */
-      .rules-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
+      .rules-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 6px; }
       .rules-nav button {
         border: 0; border-radius: 14px; padding: 14px 10px; cursor: pointer;
         background: var(--green); color: #fff; font-weight: 800; font-size: 1.05rem; min-height: 3.5rem;
@@ -813,9 +813,10 @@
       <!-- ================= ルール ================= -->
       <section id="tab-rules" role="tabpanel" aria-labelledby="tabbtn-rules" hidden>
         <h2>麻雀ルール</h2>
-        <p class="lead">基本の流れ、符計算、役の一覧です。</p>
+        <p class="lead">基本の流れ、牌効率、符計算、役の一覧です。</p>
 
         <div class="rules-nav">
+          <button type="button" id="rules-jump-kouritsu">牌効率<span class="rn-sub">受け入れと切り方へ</span></button>
           <button type="button" id="rules-jump-fu">符計算<span class="rn-sub">符の数え方へ</span></button>
           <button type="button" id="rules-jump-yaku">役一覧<span class="rn-sub">役と翻数の一覧へ</span></button>
         </div>
@@ -873,6 +874,58 @@
               </tbody>
             </table>
             <p class="note" style="margin:8px 0 0;">このアプリの初期設定（四人麻雀）も、ウマ10-30・25,000点持ち・30,000点返しで、Mリーグと同じ設定になっています。「点数精算」タブで変更できます。</p>
+          </div>
+        </div>
+
+        <div class="rule-sec" id="rules-kouritsu">
+          <h2>牌効率（受け入れと切り方）</h2>
+          <div class="card">
+            <p style="margin:0; font-size:.9rem;">牌効率とは、和了までの近さ（シャンテン数）を保ちながら、次に手が進む牌（受け入れ）が一番多くなる切り方を選ぶことです。</p>
+            <ul class="rule-list">
+              <li><strong>シャンテン数：</strong>あと何枚入れ替えれば聴牌になるか。聴牌＝0シャンテンです。</li>
+              <li><strong>受け入れ：</strong>引くとシャンテン数が減る牌。種類だけでなく枚数で数えます。各牌は4枚ずつあるので、自分の手牌と河・ドラ表示牌で見えている分を引いて数えます。例：両面待ちの2と5のうち、2が河に1枚見えていれば受け入れは3＋4＝7枚です。</li>
+              <li><strong>比べ方：</strong>同じシャンテン数なら受け入れ枚数が多いほうが進みやすく、聴牌したときの待ちも広くなりやすいです。</li>
+            </ul>
+            <p style="margin:12px 0 0; font-size:.9rem;"><strong>ターツの形と受け入れ</strong>（見えていない場合）</p>
+            <table class="rule-table">
+              <thead><tr><th>形</th><th>例</th><th>進む牌</th><th class="num">受け入れ</th></tr></thead>
+              <tbody>
+                <tr><th>両面（リャンメン）</th><td>3・4</td><td>2か5で順子</td><td class="num">2種8枚</td></tr>
+                <tr><th>嵌張（カンチャン）</th><td>3・5</td><td>4で順子</td><td class="num">1種4枚</td></tr>
+                <tr><th>辺張（ペンチャン）</th><td>1・2</td><td>3で順子</td><td class="num">1種4枚</td></tr>
+                <tr><th>対子</th><td>5・5</td><td>5で刻子</td><td class="num">1種2枚</td></tr>
+              </tbody>
+            </table>
+            <p class="note" style="margin:8px 0 0;">対子は雀頭にもなるので、雀頭がないときは両面並みに大事です。両面＋雀頭がそろえば、残りは面子をそろえるだけになります。</p>
+            <p style="margin:12px 0 0; font-size:.9rem;"><strong>孤立牌の価値（切る順番の目安）</strong></p>
+            <ul class="rule-list">
+              <li><strong>1. 字牌：</strong>対子にしかならず、受け入れはその牌2枚だけ。役牌は鳴ける分だけ少し上です。</li>
+              <li><strong>2. 端牌（1・9）：</strong>順子になるのは1・2・3の形だけです。</li>
+              <li><strong>3. 2・8：</strong>1・2・3、2・3・4の2方向に順子になります。</li>
+              <li><strong>4. 3・7：</strong>3方向に順子になります。</li>
+              <li><strong>5. 4・5・6：</strong>4方向に順子になるので、一番残したい牌です。</li>
+            </ul>
+            <p class="note" style="margin:8px 0 0;">例：孤立した西、1筒、4索がある序盤は、西→1筒の順に切り、4索は残します。4索は2・3・5・6索のどれを引いてもターツになります。</p>
+            <p style="margin:12px 0 0; font-size:.9rem;"><strong>5ブロック理論</strong></p>
+            <ul class="rule-list">
+              <li>和了形は4面子＋雀頭の5ブロック。面子・ターツ・対子の候補が6ブロック以上あるときは、余分な1ブロックを切ります。</li>
+              <li>候補が多いときは、受け入れの狭いブロック（辺張・嵌張・孤立した端牌）から切ります。</li>
+              <li>候補が5ブロックちょうどのときは、どれも崩さず孤立牌を切ります。</li>
+            </ul>
+            <p class="note" style="margin:8px 0 0;">例（2シャンテン）：234筒・56筒・78索・南南・3萬・9索 の形。ブロックは順子、両面、両面、対子、孤立牌2枚で計6つ。9索（孤立した端牌）を切ると5ブロックになり、受け入れは4・7筒、6・9索、南、2・4萬など広く残ります。</p>
+            <p style="margin:12px 0 0; font-size:.9rem;"><strong>1シャンテンの形</strong></p>
+            <ul class="rule-list">
+              <li><strong>両面＋両面＋雀頭：</strong>どちらを引いても両面待ちの聴牌になる一番良い形。例：234筒・56索・78萬・東東 は4・7索か6・9萬で聴牌します。</li>
+              <li><strong>くっつき1シャンテン：</strong>面子3つ＋対子＋孤立牌2枚の形。例：234筒・567筒・888索・5萬・5萬・3索・6索 は、3索か6索にくっつく牌（1・2・4・5・7・8索など）を引けば聴牌します。受け入れが広い代わり、聴牌時の待ちは片方次第です。</li>
+              <li><strong>雀頭がない1シャンテン：</strong>対子を崩して両面を残すより、雀頭を確保するほうが聴牌しやすいことが多いです。</li>
+            </ul>
+            <p style="margin:12px 0 0; font-size:.9rem;"><strong>切り順の例外</strong></p>
+            <ul class="rule-list">
+              <li>ドラや赤5は、孤立していても序盤は残す価値があります。</li>
+              <li>役牌の対子は鳴いて1翻になるので、字牌の中では残します。</li>
+              <li>終盤、他家のリーチや仕掛けが見えたら、牌効率より安全牌を優先します。効率は「自分の手が進む確率」、安全は「振り込む確率」で、局面で使い分けます。</li>
+            </ul>
+            <div class="fu-ex"><strong>まとめ：</strong>同じシャンテン数では受け入れ枚数で比べる。両面は崩さない、孤立牌は字牌・端牌から切る、ブロックは5つまで。この3つで序盤の切り方はほぼ決まります。</div>
           </div>
         </div>
 
@@ -2872,6 +2925,9 @@ renderDiff();
    ルール（符計算・役一覧へのジャンプ／役一覧の描画）
    例の牌は役ごとに1つのSVG（1図）にまとめて描く
    ============================================================ */
+document.getElementById("rules-jump-kouritsu").addEventListener("click", () => {
+  document.getElementById("rules-kouritsu").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 document.getElementById("rules-jump-fu").addEventListener("click", () => {
   document.getElementById("rules-fu").scrollIntoView({ behavior: "smooth", block: "start" });
 });
