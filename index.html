@@ -344,6 +344,82 @@
       .yaku-chip.dora { background: color-mix(in srgb, var(--gold) 24%, var(--surface)); border-color: var(--gold); }
       .result-line { display: flex; gap: 14px; flex-wrap: wrap; font-weight: 700; margin-top: 6px; }
 
+      /* ---------- 手牌計算のサブタブ（手牌入力／役選択） ---------- */
+      .subtabbar {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+        background: var(--surface2); border: 1px solid var(--line);
+        border-radius: 999px; padding: 4px; margin-top: 8px;
+      }
+      .subtab-btn {
+        border: 0; background: transparent; border-radius: 999px;
+        padding: 8px 4px; font-weight: 800; font-size: .92rem; cursor: pointer;
+        color: var(--muted); min-height: 2.75rem;
+      }
+      .subtab-btn[aria-selected="true"] { background: var(--green); color: #fff; box-shadow: var(--shadow); }
+      @media (prefers-color-scheme: dark) { .subtab-btn[aria-selected="true"] { color: #0d1f17; } }
+      .subtab-btn .st-sub { display: block; font-size: .7rem; font-weight: 700; opacity: .85; }
+      .yk-cond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .yk-cond-grid > * { min-width: 0; }
+      .yk-cond-grid .seg button { white-space: nowrap; padding: 6px 2px; font-size: .92rem; }
+      .yk-result-sticky { position: sticky; top: 74px; z-index: 15; margin-top: 12px; }
+      .yk-result-sticky .result-score { font-size: 1.55rem; }
+      .yk-note { font-weight: 700; color: var(--green); margin: 10px 0 0; font-size: .9rem; }
+      .yk-group-head { display: flex; align-items: center; gap: 10px; margin: 20px 0 8px; }
+      .yk-group-head h3 { margin: 0; font-size: 1rem; font-weight: 800; }
+      .yk-group-head::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+      .yk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
+      .yk-chip {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+        border: 2px solid var(--line); background: var(--surface); border-radius: 12px;
+        padding: 8px 12px; cursor: pointer; text-align: left; min-height: 3.4rem;
+      }
+      .yk-chip .yk-name { font-weight: 800; font-size: .98rem; line-height: 1.3; }
+      .yk-chip .yk-sub { font-size: .74rem; font-weight: 700; color: var(--muted); }
+      .yk-chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+      .yk-chip[aria-pressed="true"] .yk-sub { color: rgba(255,255,255,.85); }
+      @media (prefers-color-scheme: dark) {
+        .yk-chip[aria-pressed="true"] { color: #0d1f17; }
+        .yk-chip[aria-pressed="true"] .yk-sub { color: rgba(13,31,23,.75); }
+      }
+      .yk-chip.yakuman-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #fff; }
+      .yk-chip.yakuman-chip[aria-pressed="true"] .yk-sub { color: rgba(255,255,255,.9); }
+      .yk-yakuhai {
+        grid-column: span 2;
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        border: 2px solid var(--line); background: var(--surface); border-radius: 12px;
+        padding: 8px 12px; min-height: 3.4rem;
+      }
+      .yk-yakuhai.on { border-color: var(--green); background: var(--green-soft); }
+      .yk-yakuhai .yk-name { font-weight: 800; font-size: .98rem; }
+      .yk-yakuhai .yk-sub { font-size: .74rem; font-weight: 700; color: var(--muted); display: block; }
+      .yk-yakuhai .stepper { margin-left: auto; }
+      .yk-yakuhai .stepper button { width: 2.5rem; height: 2.5rem; }
+      .yk-yakuhai .stepper .step-val { flex: none; min-width: 3.2em; }
+      .yk-fu-mode { display: flex; width: 100%; margin-bottom: 12px; }
+      .yk-fu-mode button { flex: 1; padding: 6px 4px; }
+      .yk-fu-field { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; font-weight: 700; color: var(--muted); margin-top: 12px; }
+      .yk-fu-field .seg { display: flex; }
+      .yk-fu-field .seg button { flex: 1; padding: 6px 2px; font-size: .86rem; line-height: 1.35; }
+      .yk-fu-auto { font-weight: 800; margin: 0; }
+      .yk-fu-melds { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 6px; }
+      @media (min-width: 560px) { .yk-fu-melds { grid-template-columns: 1fr 1fr; } }
+      .yk-fu-meld {
+        display: flex; align-items: center; gap: 8px;
+        border: 1px solid var(--line); background: var(--surface2);
+        border-radius: 10px; padding: 6px 8px 6px 12px; min-width: 0;
+      }
+      .yk-fu-meld.on { border-color: var(--green); background: var(--green-soft); }
+      .yk-fu-meld .yk-fu-meld-label { font-weight: 800; font-size: .92rem; line-height: 1.3; }
+      .yk-fu-meld .yk-fu-meld-sub { display: block; font-size: .72rem; font-weight: 700; color: var(--muted); }
+      .yk-fu-meld .stepper { margin-left: auto; gap: 4px; }
+      .yk-fu-meld .stepper button { width: 2.5rem; height: 2.5rem; }
+      .yk-fu-meld .stepper .step-val { flex: none; min-width: 2.9em; font-size: .95rem; }
+      .yk-fu-breakdown {
+        background: var(--surface2); border-radius: 10px; padding: 10px 12px;
+        font-weight: 700; font-size: .9rem; margin: 14px 0 0; overflow-wrap: anywhere;
+      }
+      .yk-fu-breakdown strong { font-size: 1.05rem; }
+
       /* ---------- 共有（画像） ---------- */
       .share-icon-btn {
         display: inline-flex; align-items: center; justify-content: center;
@@ -670,6 +746,12 @@
 
       <!-- ================= 手牌計算 ================= -->
       <section id="tab-camera" role="tabpanel" aria-labelledby="tabbtn-camera" hidden>
+        <div class="subtabbar" role="tablist" aria-label="計算方法の切り替え">
+          <button class="subtab-btn" role="tab" id="subtabbtn-hand" aria-selected="true" data-subtab="hand">手牌を入力<span class="st-sub">牌を選んで計算</span></button>
+          <button class="subtab-btn" role="tab" id="subtabbtn-yaku" aria-selected="false" data-subtab="yaku">役を選択<span class="st-sub">役を選んで計算</span></button>
+        </div>
+
+        <div id="handcalc-panel-hand" role="tabpanel" aria-labelledby="subtabbtn-hand">
         <div class="step-head"><span class="step-no">1</span><h2>手牌を入力</h2></div>
         <p class="lead">テンパイの形で手牌を入力してください。手牌と副露は同じ欄にまとめて表示されます。副露は、牌を選ぶところの上のボタンを押してから牌をタップすると登録されます。チーは順子のいちばん小さい牌をタップします。</p>
 
@@ -732,6 +814,94 @@
           <div id="result-body"><p class="note" style="margin:0;">手牌13枚とあがり牌を選ぶと、役・符・点数を計算します。</p></div>
         </div>
         <p class="note">ドラは、選んだ合計枚数で計算します。一発は含みません。</p>
+        </div>
+
+        <div id="handcalc-panel-yaku" role="tabpanel" aria-labelledby="subtabbtn-yaku" hidden>
+          <p class="lead" style="margin-top:14px;">1で役、2で条件、3で符の内訳を選ぶと、翻数と点数を計算します。門前／副露を切り替えると、喰い下がりの翻数と門前のみの役が自動で反映されます。</p>
+
+          <div class="card result-card yk-result-sticky" id="yk-result-card">
+            <div id="yk-result-body"></div>
+            <p class="yk-note" id="yk-note" role="status" hidden></p>
+          </div>
+
+          <div class="step-head"><span class="step-no">1</span><h2>役を選ぶ</h2></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn" id="yk-clear" type="button">選択をすべて消す</button>
+          </div>
+          <div id="yk-groups"></div>
+          <p class="note" style="margin-top:14px;">混老頭は対々和か七対子と複合して成立します。小三元・大三元の三元牌分は、役牌の数に含めないでください。役満を選ぶと、通常の役とドラは数えません。</p>
+
+          <div class="step-head"><span class="step-no">2</span><h2>条件を選ぶ</h2></div>
+          <div class="card">
+            <div class="calc-grid yk-cond-grid">
+              <div class="calc-field">門前／副露
+                <div class="seg" role="group" aria-label="門前と副露">
+                  <button type="button" data-yk-group="menzen" data-yk-val="1" aria-pressed="true">門前</button>
+                  <button type="button" data-yk-group="menzen" data-yk-val="0" aria-pressed="false">副露あり</button>
+                </div>
+              </div>
+              <div class="calc-field">親／子
+                <div class="seg" role="group" aria-label="親と子">
+                  <button type="button" data-yk-group="dealer" data-yk-val="0" aria-pressed="true">子</button>
+                  <button type="button" data-yk-group="dealer" data-yk-val="1" aria-pressed="false">親</button>
+                </div>
+              </div>
+              <div class="calc-field">あがり方
+                <div class="seg" role="group" aria-label="あがり方">
+                  <button type="button" data-yk-group="tsumo" data-yk-val="0" aria-pressed="true">ロン</button>
+                  <button type="button" data-yk-group="tsumo" data-yk-val="1" aria-pressed="false">ツモ</button>
+                </div>
+              </div>
+              <label>ドラの個数（合計）
+                <select id="yk-dora-select"></select>
+              </label>
+            </div>
+            <p class="note" style="margin:8px 0 0;">赤ドラも含めたドラの合計枚数を選んでください。</p>
+          </div>
+
+          <div class="step-head"><span class="step-no">3</span><h2>符計算を選ぶ</h2></div>
+          <div class="card">
+            <div class="seg yk-fu-mode" role="group" aria-label="符の指定方法">
+              <button type="button" data-yk-fu-mode="calc" aria-pressed="true">内訳から計算</button>
+              <button type="button" data-yk-fu-mode="direct" aria-pressed="false">符を直接選ぶ</button>
+            </div>
+
+            <div id="yk-fu-calc-panel">
+              <p class="yk-fu-auto" id="yk-fu-auto"></p>
+
+              <div class="yk-fu-field">雀頭
+                <div class="seg" role="group" aria-label="雀頭の符">
+                  <button type="button" data-yk-fu-pair="0" aria-pressed="true">その他 0符</button>
+                  <button type="button" data-yk-fu-pair="2" aria-pressed="false">役牌 2符</button>
+                  <button type="button" data-yk-fu-pair="4" aria-pressed="false">連風牌 4符</button>
+                </div>
+              </div>
+
+              <div class="yk-fu-field">待ち
+                <div class="seg" role="group" aria-label="待ちの符">
+                  <button type="button" data-yk-fu-wait="0" aria-pressed="true">両面・シャンポン 0符</button>
+                  <button type="button" data-yk-fu-wait="2" aria-pressed="false">単騎・カンチャン・ペンチャン 2符</button>
+                </div>
+              </div>
+
+              <div class="yk-fu-field">刻子・槓子（順子は0符）
+                <div class="yk-fu-melds" id="yk-fu-melds"></div>
+              </div>
+              <p class="note" style="margin:8px 0 0;">中張牌は2〜8、ヤオチュウ牌は1・9・字牌です。刻子・槓子は合計4組までで、残りの面子は順子として数えます。ロンで完成した刻子は明刻です。</p>
+            </div>
+
+            <div id="yk-fu-direct-panel" hidden>
+              <div class="calc-grid">
+                <label>符
+                  <select id="yk-fu-select"></select>
+                </label>
+              </div>
+            </div>
+
+            <p class="yk-fu-breakdown" id="yk-fu-breakdown"></p>
+            <p class="note" style="margin:8px 0 0;">七対子は25符、平和はツモ20符・ロン30符に自動で固定されます。</p>
+          </div>
+        </div>
       </section>
 
       <!-- ================= 点差 ================= -->
@@ -2706,6 +2876,465 @@ function renderWaitsAndResult(){
   document.getElementById(id).addEventListener("change", renderWaitsAndResult);
 });
 renderHand();
+
+/* ============================================================
+   手牌計算のサブタブ（手牌入力／役選択）と、役選択による計算
+   ============================================================ */
+document.querySelectorAll(".subtab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".subtab-btn").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+    document.getElementById("handcalc-panel-hand").hidden = btn.dataset.subtab !== "hand";
+    document.getElementById("handcalc-panel-yaku").hidden = btn.dataset.subtab !== "yaku";
+    window.scrollTo({ top: 0 });
+  });
+});
+
+/* 役の定義：han=門前の翻数、hanOpen=副露時の翻数（喰い下がり）、menzen=門前のみ、
+   tsumoOnly / ronOnly=あがり方限定、yakuman=役満の倍数 */
+const YK_GROUPS = [
+  ["1翻", [
+    { id: "riichi", name: "リーチ", han: 1, menzen: true },
+    { id: "ippatsu", name: "一発", han: 1, menzen: true },
+    { id: "mentsumo", name: "門前清自摸和", han: 1, menzen: true, tsumoOnly: true },
+    { id: "pinfu", name: "平和", han: 1, menzen: true },
+    { id: "tanyao", name: "断ヤオ九", han: 1 },
+    { id: "iipeikou", name: "一盃口", han: 1, menzen: true },
+    { id: "yakuhai", name: "役牌", han: 1, special: true },
+    { id: "haitei", name: "海底摸月", han: 1, tsumoOnly: true },
+    { id: "houtei", name: "河底撈魚", han: 1, ronOnly: true },
+    { id: "rinshan", name: "嶺上開花", han: 1, tsumoOnly: true },
+    { id: "chankan", name: "槍槓", han: 1, ronOnly: true },
+  ]],
+  ["2翻", [
+    { id: "daburu", name: "ダブルリーチ", han: 2, menzen: true },
+    { id: "chiitoi", name: "七対子", han: 2, menzen: true },
+    { id: "sanshokuSeq", name: "三色同順", han: 2, hanOpen: 1 },
+    { id: "ittsuu", name: "一気通貫", han: 2, hanOpen: 1 },
+    { id: "honchan", name: "混全帯ヤオ九", han: 2, hanOpen: 1 },
+    { id: "toitoi", name: "対々和", han: 2 },
+    { id: "sanankou", name: "三暗刻", han: 2 },
+    { id: "sanshokuPon", name: "三色同刻", han: 2 },
+    { id: "sankantsu", name: "三槓子", han: 2 },
+    { id: "shousangen", name: "小三元", han: 2 },
+    { id: "honroutou", name: "混老頭", han: 2 },
+  ]],
+  ["3翻", [
+    { id: "ryanpeikou", name: "二盃口", han: 3, menzen: true },
+    { id: "junchan", name: "純全帯ヤオ九", han: 3, hanOpen: 2 },
+    { id: "honitsu", name: "混一色", han: 3, hanOpen: 2 },
+  ]],
+  ["6翻", [
+    { id: "chinitsu", name: "清一色", han: 6, hanOpen: 5 },
+  ]],
+  ["役満", [
+    { id: "kokushi", name: "国士無双", yakuman: 1, menzen: true },
+    { id: "suuankou", name: "四暗刻", yakuman: 1, menzen: true },
+    { id: "daisangen", name: "大三元", yakuman: 1 },
+    { id: "tsuuiisou", name: "字一色", yakuman: 1 },
+    { id: "ryuuiisou", name: "緑一色", yakuman: 1 },
+    { id: "chinroutou", name: "清老頭", yakuman: 1 },
+    { id: "suukantsu", name: "四槓子", yakuman: 1 },
+    { id: "shousuushii", name: "小四喜", yakuman: 1 },
+    { id: "daisuushii", name: "大四喜", yakuman: 1 },
+    { id: "chuuren", name: "九蓮宝燈", yakuman: 1, menzen: true },
+    { id: "tenhou", name: "天和", yakuman: 1, menzen: true, tsumoOnly: true },
+    { id: "chihou", name: "地和", yakuman: 1, menzen: true, tsumoOnly: true },
+  ]],
+];
+const YK_DEFS = {};
+YK_GROUPS.forEach(([, list]) => list.forEach(d => { YK_DEFS[d.id] = d; }));
+
+/* 同時に成立しない役の組み合わせ（片方を選ぶともう片方を外す） */
+const YK_EXCL = {
+  riichi: ["daburu"],
+  haitei: ["rinshan"],
+  houtei: ["chankan"],
+  pinfu: ["chiitoi", "toitoi", "sanankou", "sanshokuPon", "sankantsu", "shousangen", "honroutou"],
+  tanyao: ["honchan", "junchan", "honroutou", "shousangen"],
+  iipeikou: ["chiitoi", "ryanpeikou", "toitoi", "sanankou", "sanshokuPon", "sankantsu", "honroutou"],
+  chiitoi: ["sanshokuSeq", "ittsuu", "honchan", "junchan", "toitoi", "sanankou", "sanshokuPon", "sankantsu", "shousangen"],
+  ryanpeikou: ["toitoi", "sanankou", "sanshokuPon", "sankantsu", "shousangen", "sanshokuSeq", "ittsuu", "honroutou"],
+  sanshokuSeq: ["toitoi", "honroutou", "sanankou", "sanshokuPon", "sankantsu", "shousangen", "ittsuu"],
+  ittsuu: ["toitoi", "honroutou", "sanankou", "sanshokuPon", "sankantsu", "shousangen"],
+  honchan: ["junchan", "toitoi", "honroutou"],
+  junchan: ["toitoi", "honroutou", "honitsu", "shousangen"],
+  honroutou: ["chinitsu"],
+  honitsu: ["chinitsu"],
+  chinitsu: ["shousangen"],
+  kokushi: ["suuankou", "daisangen", "tsuuiisou", "ryuuiisou", "chinroutou", "suukantsu", "shousuushii", "daisuushii", "chuuren"],
+  chuuren: ["suuankou", "daisangen", "tsuuiisou", "ryuuiisou", "chinroutou", "suukantsu", "shousuushii", "daisuushii"],
+  daisangen: ["chinroutou", "ryuuiisou", "shousuushii", "daisuushii"],
+  tsuuiisou: ["chinroutou", "ryuuiisou"],
+  chinroutou: ["ryuuiisou", "shousuushii", "daisuushii"],
+  ryuuiisou: ["shousuushii", "daisuushii"],
+  shousuushii: ["daisuushii"],
+  suukantsu: ["tenhou", "chihou"],
+  tenhou: ["chihou"],
+};
+Object.keys(YK_EXCL).forEach(id => {
+  YK_EXCL[id].forEach(other => {
+    if (!YK_EXCL[other]) YK_EXCL[other] = [];
+    if (YK_EXCL[other].indexOf(id) < 0) YK_EXCL[other].push(id);
+  });
+});
+/* 役牌と同時に成立しない役（選ぶと役牌の数を0に戻す） */
+const YK_NO_YAKUHAI = ["pinfu", "tanyao", "chiitoi", "junchan", "chinitsu"];
+
+let ykMenzen = true, ykDealer = false, ykTsumo = false;
+let ykSelected = new Set();
+let ykYakuhaiCount = 0;
+let ykNote = "";
+/* 符計算の選択（内訳から計算／符を直接選ぶ） */
+let ykFuMode = "calc";
+let ykFuPair = 0;
+let ykFuWait = 0;
+const YK_FU_MELDS = [
+  { id: "minkoChu", label: "明刻", sub: "中張牌・1組2符", fu: 2 },
+  { id: "minkoYao", label: "明刻", sub: "ヤオチュウ牌・1組4符", fu: 4 },
+  { id: "ankoChu", label: "暗刻", sub: "中張牌・1組4符", fu: 4 },
+  { id: "ankoYao", label: "暗刻", sub: "ヤオチュウ牌・1組8符", fu: 8 },
+  { id: "minkanChu", label: "明槓", sub: "中張牌・1組8符", fu: 8 },
+  { id: "minkanYao", label: "明槓", sub: "ヤオチュウ牌・1組16符", fu: 16 },
+  { id: "ankanChu", label: "暗槓", sub: "中張牌・1組16符", fu: 16 },
+  { id: "ankanYao", label: "暗槓", sub: "ヤオチュウ牌・1組32符", fu: 32 },
+];
+const ykFuMeldCounts = {};
+YK_FU_MELDS.forEach(d => { ykFuMeldCounts[d.id] = 0; });
+function ykFuMeldTotal() {
+  return YK_FU_MELDS.reduce((a, d) => a + ykFuMeldCounts[d.id], 0);
+}
+function ykCalcFu() {
+  const parts = ["副底20符"];
+  let raw = 20;
+  if (ykMenzen && !ykTsumo) { raw += 10; parts.push("門前ロン10符"); }
+  else if (ykTsumo) { raw += 2; parts.push("ツモ2符"); }
+  if (ykFuPair > 0) { raw += ykFuPair; parts.push("雀頭" + ykFuPair + "符"); }
+  if (ykFuWait > 0) { raw += ykFuWait; parts.push("待ち" + ykFuWait + "符"); }
+  YK_FU_MELDS.forEach(d => {
+    const n = ykFuMeldCounts[d.id];
+    if (n > 0) { raw += d.fu * n; parts.push(d.label + "（" + d.sub.split("・")[0] + "）" + d.fu + "符×" + n); }
+  });
+  let fu = Math.ceil(raw / 10) * 10;
+  if (fu < 30) fu = 30;
+  return { raw, fu, parts };
+}
+
+const ykDoraSelect = document.getElementById("yk-dora-select");
+for (let n = 0; n <= 24; n++) {
+  const o = document.createElement("option");
+  o.value = String(n); o.textContent = n + "枚";
+  ykDoraSelect.appendChild(o);
+}
+const ykFuSelect = document.getElementById("yk-fu-select");
+[20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 110].forEach(fu => {
+  const o = document.createElement("option");
+  o.value = String(fu); o.textContent = fu + "符";
+  if (fu === 30) o.selected = true;
+  ykFuSelect.appendChild(o);
+});
+ykDoraSelect.addEventListener("change", () => { ykNote = ""; renderYakuCalc(); });
+ykFuSelect.addEventListener("change", () => { ykNote = ""; renderYakuCalc(); });
+
+/* 符計算：指定方法・雀頭・待ち・刻子／槓子の選択 */
+document.querySelectorAll("[data-yk-fu-mode]").forEach(btn => {
+  btn.addEventListener("click", () => { ykFuMode = btn.dataset.ykFuMode; ykNote = ""; renderYakuCalc(); });
+});
+document.querySelectorAll("[data-yk-fu-pair]").forEach(btn => {
+  btn.addEventListener("click", () => { ykFuPair = parseInt(btn.dataset.ykFuPair, 10); ykNote = ""; renderYakuCalc(); });
+});
+document.querySelectorAll("[data-yk-fu-wait]").forEach(btn => {
+  btn.addEventListener("click", () => { ykFuWait = parseInt(btn.dataset.ykFuWait, 10); ykNote = ""; renderYakuCalc(); });
+});
+const ykFuMeldsEl = document.getElementById("yk-fu-melds");
+YK_FU_MELDS.forEach(def => {
+  const row = document.createElement("div");
+  row.className = "yk-fu-meld";
+  row.id = "yk-fu-meld-" + def.id;
+  row.innerHTML =
+    '<div><span class="yk-fu-meld-label">' + def.label + '</span>' +
+    '<span class="yk-fu-meld-sub">' + def.sub + '</span></div>' +
+    '<div class="stepper">' +
+    '<button type="button" aria-label="' + def.label + "（" + def.sub + '）を減らす">−</button>' +
+    '<span class="step-val">0組</span>' +
+    '<button type="button" aria-label="' + def.label + "（" + def.sub + '）を増やす">＋</button>' +
+    "</div>";
+  const btns = row.querySelectorAll("button");
+  btns[0].addEventListener("click", () => {
+    if (ykFuMeldCounts[def.id] <= 0) return;
+    ykFuMeldCounts[def.id]--; ykNote = ""; renderYakuCalc();
+  });
+  btns[1].addEventListener("click", () => {
+    if (ykFuMeldTotal() >= 4) { ykNote = "刻子・槓子は合計4組までです。"; renderYakuCalc(); return; }
+    ykFuMeldCounts[def.id]++; ykNote = ""; renderYakuCalc();
+  });
+  ykFuMeldsEl.appendChild(row);
+});
+
+/* 役チップの生成 */
+const ykGroupsEl = document.getElementById("yk-groups");
+YK_GROUPS.forEach(([group, list]) => {
+  const head = document.createElement("div");
+  head.className = "yk-group-head";
+  head.innerHTML = "<h3>" + group + "</h3>";
+  ykGroupsEl.appendChild(head);
+  const grid = document.createElement("div");
+  grid.className = "yk-grid";
+  list.forEach(def => {
+    if (def.special) {
+      const box = document.createElement("div");
+      box.className = "yk-yakuhai";
+      box.id = "yk-yakuhai-box";
+      box.innerHTML =
+        '<div><span class="yk-name">役牌</span>' +
+        '<span class="yk-sub">白・發・中・場風・自風の刻子（1組1翻）</span></div>' +
+        '<div class="stepper">' +
+        '<button type="button" id="yk-yakuhai-minus" aria-label="役牌を減らす">−</button>' +
+        '<span class="step-val" id="yk-yakuhai-val">0組</span>' +
+        '<button type="button" id="yk-yakuhai-plus" aria-label="役牌を増やす">＋</button>' +
+        "</div>";
+      grid.appendChild(box);
+      return;
+    }
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "yk-chip" + (def.yakuman ? " yakuman-chip" : "");
+    b.dataset.ykId = def.id;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span class="yk-name">' + def.name + '</span><span class="yk-sub"></span>';
+    b.addEventListener("click", () => toggleYaku(def.id));
+    grid.appendChild(b);
+  });
+  ykGroupsEl.appendChild(grid);
+});
+document.getElementById("yk-yakuhai-minus").addEventListener("click", () => {
+  if (ykYakuhaiCount <= 0) return;
+  ykYakuhaiCount--; ykNote = ""; renderYakuCalc();
+});
+document.getElementById("yk-yakuhai-plus").addEventListener("click", () => {
+  if (ykYakuhaiCount >= 4) { ykNote = "役牌は4組までです。"; renderYakuCalc(); return; }
+  ykYakuhaiCount++;
+  const removed = [];
+  YK_NO_YAKUHAI.forEach(id => { if (ykSelected.delete(id)) removed.push(YK_DEFS[id].name); });
+  ykNote = removed.length ? "役牌と同時に成立しないため、" + removed.join("・") + "を外しました。" : "";
+  renderYakuCalc();
+});
+document.getElementById("yk-clear").addEventListener("click", () => {
+  ykSelected.clear();
+  ykYakuhaiCount = 0;
+  ykDoraSelect.value = "0";
+  ykFuSelect.value = "30";
+  ykFuPair = 0;
+  ykFuWait = 0;
+  YK_FU_MELDS.forEach(d => { ykFuMeldCounts[d.id] = 0; });
+  ykNote = "";
+  renderYakuCalc();
+});
+
+function ykRemove(ids, msgs, reason) {
+  const removed = [];
+  ids.forEach(id => { if (ykSelected.delete(id)) removed.push(YK_DEFS[id].name); });
+  if (removed.length) msgs.push(reason + "、" + removed.join("・") + "を外しました。");
+  return removed;
+}
+function toggleYaku(id) {
+  const def = YK_DEFS[id];
+  const msgs = [];
+  if (ykSelected.has(id)) {
+    ykSelected.delete(id);
+    if (id === "riichi" || id === "daburu") ykRemove(["ippatsu"], msgs, "リーチなしでは一発が付かないため");
+    ykNote = msgs.join("");
+    renderYakuCalc();
+    return;
+  }
+  if (def.menzen && !ykMenzen) {
+    ykMenzen = true;
+    msgs.push(def.name + "は門前のみのため、門前に切り替えました。");
+  }
+  if (def.tsumoOnly && !ykTsumo) {
+    ykTsumo = true;
+    msgs.push(def.name + "はツモあがりの役のため、ツモに切り替えました。");
+    ykRemove(Object.keys(YK_DEFS).filter(k => YK_DEFS[k].ronOnly), msgs, "ツモあがりでは付かないため");
+  }
+  if (def.ronOnly && ykTsumo) {
+    ykTsumo = false;
+    msgs.push(def.name + "はロンあがりの役のため、ロンに切り替えました。");
+    ykRemove(Object.keys(YK_DEFS).filter(k => YK_DEFS[k].tsumoOnly), msgs, "ロンあがりでは付かないため");
+  }
+  if (id === "tenhou" && !ykDealer) { ykDealer = true; msgs.push("天和は親の役のため、親に切り替えました。"); }
+  if (id === "chihou" && ykDealer) { ykDealer = false; msgs.push("地和は子の役のため、子に切り替えました。"); }
+  if (id === "ippatsu" && !ykSelected.has("riichi") && !ykSelected.has("daburu")) {
+    ykSelected.add("riichi");
+    msgs.push("一発にはリーチが必要なため、リーチも選択しました。");
+  }
+  ykRemove(YK_EXCL[id] || [], msgs, def.name + "と同時に成立しないため");
+  if (YK_NO_YAKUHAI.indexOf(id) >= 0 && ykYakuhaiCount > 0) {
+    ykYakuhaiCount = 0;
+    msgs.push(def.name + "と役牌は同時に成立しないため、役牌を0組に戻しました。");
+  }
+  ykSelected.add(id);
+  ykNote = msgs.join("");
+  renderYakuCalc();
+}
+
+/* 条件（門前／副露・親／子・ロン／ツモ）の切り替え */
+document.querySelectorAll("[data-yk-group]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const group = btn.dataset.ykGroup;
+    const val = btn.dataset.ykVal === "1";
+    const msgs = [];
+    if (group === "menzen") {
+      ykMenzen = val;
+      if (!ykMenzen) ykRemove(Object.keys(YK_DEFS).filter(k => YK_DEFS[k].menzen), msgs, "副露ありでは門前のみの役が付かないため");
+    } else if (group === "dealer") {
+      ykDealer = val;
+      if (ykDealer) ykRemove(["chihou"], msgs, "地和は子の役のため");
+      else ykRemove(["tenhou"], msgs, "天和は親の役のため");
+    } else if (group === "tsumo") {
+      ykTsumo = val;
+      if (ykTsumo) ykRemove(Object.keys(YK_DEFS).filter(k => YK_DEFS[k].ronOnly), msgs, "ツモあがりでは付かないため");
+      else ykRemove(Object.keys(YK_DEFS).filter(k => YK_DEFS[k].tsumoOnly), msgs, "ロンあがりでは付かないため");
+    }
+    ykNote = msgs.join("");
+    renderYakuCalc();
+  });
+});
+
+function ykHanOf(def) {
+  if (def.yakuman) return 0;
+  return (!ykMenzen && def.hanOpen != null) ? def.hanOpen : def.han;
+}
+function ykChipSub(def) {
+  const tags = [];
+  if (def.menzen) tags.push("門前のみ");
+  if (def.hanOpen != null) tags.push("喰い下がり");
+  if (def.tsumoOnly) tags.push("ツモのみ");
+  if (def.ronOnly) tags.push("ロンのみ");
+  const main = def.yakuman ? "役満" : ykHanOf(def) + "翻";
+  return main + (tags.length ? "・" + tags.join("・") : "");
+}
+function renderYakuCalc() {
+  document.querySelectorAll("[data-yk-group]").forEach(btn => {
+    const cur = btn.dataset.ykGroup === "menzen" ? ykMenzen
+              : btn.dataset.ykGroup === "dealer" ? ykDealer : ykTsumo;
+    btn.setAttribute("aria-pressed", (btn.dataset.ykVal === "1") === cur ? "true" : "false");
+  });
+  document.querySelectorAll(".yk-chip").forEach(chip => {
+    const def = YK_DEFS[chip.dataset.ykId];
+    chip.setAttribute("aria-pressed", ykSelected.has(def.id) ? "true" : "false");
+    chip.querySelector(".yk-sub").textContent = ykChipSub(def);
+  });
+  document.getElementById("yk-yakuhai-val").textContent = ykYakuhaiCount + "組";
+  document.getElementById("yk-yakuhai-box").classList.toggle("on", ykYakuhaiCount > 0);
+  const noteEl = document.getElementById("yk-note");
+  noteEl.hidden = !ykNote;
+  noteEl.textContent = ykNote;
+
+  const selected = Array.from(ykSelected).map(id => YK_DEFS[id]);
+  const yakumanDefs = selected.filter(d => d.yakuman);
+  const normalDefs = selected.filter(d => !d.yakuman);
+  const doraCount = parseInt(ykDoraSelect.value, 10) || 0;
+  const resultBody = document.getElementById("yk-result-body");
+  const condText = (ykDealer ? "親" : "子") + "・" + (ykTsumo ? "ツモ" : "ロン") +
+                   " ／ " + (ykMenzen ? "門前" : "副露あり");
+
+  /* 符計算の選択状態を反映 */
+  document.querySelectorAll("[data-yk-fu-mode]").forEach(btn => {
+    btn.setAttribute("aria-pressed", btn.dataset.ykFuMode === ykFuMode ? "true" : "false");
+  });
+  document.querySelectorAll("[data-yk-fu-pair]").forEach(btn => {
+    btn.setAttribute("aria-pressed", parseInt(btn.dataset.ykFuPair, 10) === ykFuPair ? "true" : "false");
+  });
+  document.querySelectorAll("[data-yk-fu-wait]").forEach(btn => {
+    btn.setAttribute("aria-pressed", parseInt(btn.dataset.ykFuWait, 10) === ykFuWait ? "true" : "false");
+  });
+  document.getElementById("yk-fu-calc-panel").hidden = ykFuMode !== "calc";
+  document.getElementById("yk-fu-direct-panel").hidden = ykFuMode !== "direct";
+  document.getElementById("yk-fu-auto").textContent =
+    "副底20符" + (ykMenzen && !ykTsumo ? " ＋ 門前ロン10符" : ykTsumo ? " ＋ ツモ2符" : "") +
+    "（2の条件から自動）";
+  YK_FU_MELDS.forEach(def => {
+    const row = document.getElementById("yk-fu-meld-" + def.id);
+    row.querySelector(".step-val").textContent = ykFuMeldCounts[def.id] + "組";
+    row.classList.toggle("on", ykFuMeldCounts[def.id] > 0);
+  });
+
+  /* 符の固定・下限（七対子25符、平和ツモ20符／ロン30符、それ以外は30符以上） */
+  let fu;
+  let fuFixed = null;
+  let fuFixedLabel = "";
+  if (ykSelected.has("chiitoi")) { fuFixed = 25; fuFixedLabel = "七対子のため25符固定です。"; }
+  else if (ykSelected.has("pinfu")) {
+    fuFixed = ykTsumo ? 20 : 30;
+    fuFixedLabel = "平和のため" + fuFixed + "符固定です。";
+  }
+  const fuBreakdownEl = document.getElementById("yk-fu-breakdown");
+  if (yakumanDefs.length > 0) {
+    fu = fuFixed != null ? fuFixed : 30;
+    ykFuSelect.disabled = true;
+    fuBreakdownEl.textContent = "役満のため、符は数えません。";
+  } else if (fuFixed != null) {
+    fu = fuFixed;
+    ykFuSelect.disabled = true;
+    fuBreakdownEl.textContent = fuFixedLabel;
+  } else if (ykFuMode === "direct") {
+    fu = parseInt(ykFuSelect.value, 10) || 30;
+    ykFuSelect.disabled = false;
+    if (fu < 30) { fu = 30; ykFuSelect.value = "30"; }
+    fuBreakdownEl.innerHTML = "符を直接選んでいます：<strong>" + fu + "符</strong>";
+  } else {
+    const calc = ykCalcFu();
+    fu = calc.fu;
+    ykFuSelect.disabled = false;
+    fuBreakdownEl.innerHTML = calc.parts.join(" ＋ ") +
+      (fu === calc.raw
+        ? " ＝ <strong>" + fu + "符</strong>"
+        : " ＝ " + calc.raw + "符 → 切り上げて <strong>" + fu + "符</strong>");
+  }
+
+  if (yakumanDefs.length > 0) {
+    const count = yakumanDefs.reduce((a, d) => a + d.yakuman, 0);
+    const sc = scoreFromHanFu(0, 0, ykDealer, ykTsumo, count);
+    const label = count === 1 ? "役満" : count === 2 ? "ダブル役満" : count === 3 ? "トリプル役満" : count + "倍役満";
+    const ignored = (normalDefs.length > 0 || ykYakuhaiCount > 0 || doraCount > 0)
+      ? '<p class="note" style="margin:8px 0 0;">役満のため、通常の役とドラは数えていません。</p>' : "";
+    resultBody.innerHTML =
+      '<div class="result-score">' + label + " " + sc.text + "</div>" +
+      '<div class="result-sub">' + condText + "</div>" +
+      '<div class="yaku-list">' +
+      yakumanDefs.map(d => '<span class="yaku-chip yakuman">' + d.name + "</span>").join("") +
+      "</div>" + ignored;
+    return;
+  }
+
+  const yakuHan = normalDefs.reduce((a, d) => a + ykHanOf(d), 0) + ykYakuhaiCount;
+  if (yakuHan === 0) {
+    resultBody.innerHTML = '<p class="note" style="margin:0;">' +
+      (doraCount > 0 ? "ドラだけではあがれません。1で役を選んでください。" : "1で役を選ぶと、翻数と点数を計算します。") +
+      "</p>";
+    return;
+  }
+  const han = yakuHan + doraCount;
+  const sc = scoreFromHanFu(han, fu, ykDealer, ykTsumo, 0);
+  const limit = limitName(han, fu, 0);
+  const chips = normalDefs.map(d =>
+    '<span class="yaku-chip">' + d.name + " " + ykHanOf(d) + "翻</span>");
+  if (ykYakuhaiCount > 0) chips.push('<span class="yaku-chip">役牌 ' + ykYakuhaiCount + "翻</span>");
+  if (doraCount > 0) chips.push('<span class="yaku-chip dora">ドラ ' + doraCount + "翻</span>");
+  const warns = [];
+  if (ykSelected.has("honroutou") && !ykSelected.has("toitoi") && !ykSelected.has("chiitoi")) {
+    warns.push("混老頭は対々和か七対子と複合して成立します。あわせて選んでください。");
+  }
+  if (ykSelected.has("shousangen") && ykYakuhaiCount > 0) {
+    warns.push("小三元の三元牌分は役牌に数えません。役牌は場風・自風の分だけにしてください。");
+  }
+  resultBody.innerHTML =
+    '<div class="result-score">' + (limit ? limit + " " : "") + sc.text + "</div>" +
+    '<div class="result-sub">' + condText + "</div>" +
+    '<div class="yaku-list">' + chips.join("") + "</div>" +
+    '<div class="result-line"><span>合計 ' + han + "翻</span><span>" + fu + "符</span></div>" +
+    warns.map(w => '<div class="warn">' + w + "</div>").join("");
+}
+renderYakuCalc();
 
 /* ============================================================
    点差
