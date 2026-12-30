@@ -279,8 +279,6 @@
       .tile.z { color: #26332c; font-size: 1.25rem; }
       .tile.z.red { color: #bf3b2c; }
       .tile.z.green { color: #1e6b34; }
-      .tile.aka .num { color: #d43a2a; }
-      .tile.aka .aka-mark { font-size: .52rem; color: #d43a2a; font-weight: 800; }
       .tile.sm { width: 27px; height: 37px; }
       .tile.sm .num { font-size: .85rem; }
       .tile.sm.z { font-size: 1rem; }
@@ -343,6 +341,7 @@
         padding: 3px 11px; font-size: .85rem; font-weight: 700;
       }
       .yaku-chip.yakuman { background: var(--gold); color: #fff; border-color: var(--gold); }
+      .yaku-chip.dora { background: color-mix(in srgb, var(--gold) 24%, var(--surface)); border-color: var(--gold); }
       .result-line { display: flex; gap: 14px; flex-wrap: wrap; font-weight: 700; margin-top: 6px; }
 
       /* ---------- 共有（画像） ---------- */
@@ -427,8 +426,6 @@
       .hand-slots .meld-group { display: inline-flex; align-items: center; gap: 2px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4); border-radius: 8px; padding: 3px; }
       .hand-slots .meld-group .meld-kind { font-size: .62rem; font-weight: 800; color: #cfe3d8; padding: 0 2px; white-space: nowrap; }
       .meld-del-small { border: 0; background: rgba(255,255,255,.2); color: #fff; border-radius: 999px; width: 1.55rem; height: 1.55rem; min-height: 1.55rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: .95rem; line-height: 1; padding: 0; flex: none; }
-      .meld-tile-btn { border: 0; background: transparent; padding: 0; cursor: pointer; min-height: 0; border-radius: 6px; display: inline-flex; }
-      .meld-tile-btn:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 
       /* ---------- 点差 ---------- */
       .num-input {
@@ -674,7 +671,7 @@
       <!-- ================= 手牌計算 ================= -->
       <section id="tab-camera" role="tabpanel" aria-labelledby="tabbtn-camera" hidden>
         <div class="step-head"><span class="step-no">1</span><h2>手牌を入力</h2></div>
-        <p class="lead">テンパイの形で手牌を入力してください。手牌と副露は同じ欄にまとめて表示されます。副露は、牌を選ぶところの上のボタンを押してから牌をタップすると登録されます。チーは順子のいちばん小さい牌をタップします。副露の5は、手牌欄のその5をタップすると赤5に切り替えできます。</p>
+        <p class="lead">テンパイの形で手牌を入力してください。手牌と副露は同じ欄にまとめて表示されます。副露は、牌を選ぶところの上のボタンを押してから牌をタップすると登録されます。チーは順子のいちばん小さい牌をタップします。</p>
 
         <div class="card">
           <p style="font-weight:800; margin:0 0 6px;">手牌 <span class="menzen-badge" id="menzen-badge">門前・リーチ</span></p>
@@ -720,7 +717,11 @@
                 <option value="1">ツモ</option>
               </select>
             </label>
+            <label>ドラの個数（合計）
+              <select id="dora-count-select"></select>
+            </label>
           </div>
+          <p class="note" style="margin:6px 0 0;">赤ドラも含めた、ドラの合計枚数を選んでください。</p>
           <p style="font-weight:700; margin:14px 0 0;">あがり牌（待ち牌から選択）</p>
           <div class="win-chips" id="win-chips"></div>
           <p class="note" id="win-note" style="margin:8px 0 0;">手牌を登録すると、待ち牌があがり牌の候補に表示されます。</p>
@@ -730,7 +731,7 @@
         <div class="card result-card" id="result-card">
           <div id="result-body"><p class="note" style="margin:0;">手牌13枚とあがり牌を選ぶと、役・符・点数を計算します。</p></div>
         </div>
-        <p class="note">ドラは赤5のみ数えます。一発・裏ドラは含みません。</p>
+        <p class="note">ドラは、選んだ合計枚数で計算します。一発は含みません。</p>
       </section>
 
       <!-- ================= 点差 ================= -->
@@ -928,7 +929,6 @@
             <div class="fu-ex"><strong>まとめ：</strong>同じシャンテン数では受け入れ枚数で比べる。両面は崩さない、孤立牌は字牌・端牌から切る、ブロックは5つまで。この3つで序盤の切り方はほぼ決まります。</div>
           </div>
         </div>
-
         <div class="rule-sec" id="rules-fu">
           <h2>符計算</h2>
           <div class="card">
@@ -980,16 +980,14 @@
    ============================================================ */
 const NUM_KANJI = ["一","二","三","四","五","六","七","八","九"];
 const HONOR = ["東","南","西","北","白","発","中"];
-function tileBase(id){ return id >= 34 ? [4,13,22][id-34] : id; } // 34,35,36 = 赤5
-function isRed(id){ return id >= 34; }
-function suitOf(id){ id = tileBase(id); return id < 9 ? 0 : id < 18 ? 1 : id < 27 ? 2 : 3; }
-function numOf(id){ id = tileBase(id); return id < 27 ? (id % 9) + 1 : 0; }
-function isHonor(id){ return tileBase(id) >= 27; }
+function tileBase(id){ return id; }
+function suitOf(id){ return id < 9 ? 0 : id < 18 ? 1 : id < 27 ? 2 : 3; }
+function numOf(id){ return id < 27 ? (id % 9) + 1 : 0; }
+function isHonor(id){ return id >= 27; }
 function isTerminal(id){ const n = numOf(id); return n === 1 || n === 9; }
 function isYaochu(id){ return isHonor(id) || isTerminal(id); }
 function tileName(id){
-  if (isRed(id)) return "赤5" + ["萬","筒","索"][suitOf(id)];
-  if (isHonor(id)) return HONOR[tileBase(id)-27];
+  if (isHonor(id)) return HONOR[id-27];
   return numOf(id) + ["萬","筒","索"][suitOf(id)];
 }
 function tileHTML(id, small){
@@ -1004,9 +1002,7 @@ function tileHTML(id, small){
     inner = ch === "白" ? '<span style="color:#20508f">白</span>' : ch;
   } else {
     cls += [" m"," p"," s"][s];
-    if (isRed(id)) cls += " aka";
-    inner = '<span class="num">' + numOf(id) + '</span><span class="suit">' + ["萬","筒","索"][s] + '</span>' +
-            (isRed(id) ? '<span class="aka-mark">赤</span>' : "");
+    inner = '<span class="num">' + numOf(id) + '</span><span class="suit">' + ["萬","筒","索"][s] + '</span>';
   }
   return '<span class="' + cls + '">' + inner + '</span>';
 }
@@ -1190,7 +1186,7 @@ function limitName(han, fu, yakuman){
 
 /* ============================================================
    役・符の判定（門前・リーチ済み手牌専用）
-   ctx: { winTile, tsumo, bakaze, jikaze, akaCount }
+   ctx: { winTile, tsumo, bakaze, jikaze, doraCount }
    ============================================================ */
 function evaluateHand(tiles14, ctx){
   // tiles14 = 門前部分（副露なしなら14枚、副露ありなら 14-3*副露数 枚）
@@ -1223,8 +1219,9 @@ function evaluateHand(tiles14, ctx){
   const open = !isMenzen;
   function finish(yaku, fu, yakuman){
     const han = yaku.reduce((a, y) => a + y.han, 0);
+    const yakuHan = yaku.reduce((a, y) => a + (y.dora ? 0 : y.han), 0);
     const sc = scoreFromHanFu(han, fu, dealer, ctx.tsumo, yakuman || 0);
-    return { yaku, han, fu, yakuman: yakuman || 0, score: sc, limit: limitName(han, fu, yakuman || 0), dealer, isMenzen };
+    return { yaku, han, yakuHan, fu, yakuman: yakuman || 0, score: sc, limit: limitName(han, fu, yakuman || 0), dealer, isMenzen };
   }
   function addCommon(yaku){
     if (isMenzen) yaku.push({ name: "リーチ", han: 1 });
@@ -1232,7 +1229,7 @@ function evaluateHand(tiles14, ctx){
     if (tanyao) yaku.push({ name: "断ヤオ九", han: 1 });
     if (honitsuRaw) yaku.push({ name: "混一色", han: open ? 2 : 3 });
     if (chinitsuRaw) yaku.push({ name: "清一色", han: open ? 5 : 6 });
-    if (ctx.akaCount > 0) yaku.push({ name: "赤ドラ", han: ctx.akaCount });
+    if (ctx.doraCount > 0) yaku.push({ name: "ドラ", han: ctx.doraCount, dora: true });
   }
   /* --- 国士無双（門前のみ） --- */
   const TERM = [0,8,9,17,18,26,27,28,29,30,31,32,33];
@@ -2456,35 +2453,33 @@ recalcCalc();
    ============================================================ */
 
 /* --- 手牌登録（副露対応） --- */
-let hand = [];            // 門前部分の牌id配列（赤5は34-36）
-let melds = [];           // 副露 [{kind:'pon'|'chi'|'minkan'|'ankan', tile:基本id, tiles:[牌id,...]}]（赤5は34-36で保持）
-let winTile = null;       // あがり牌（基本id）
+let hand = [];            // 門前部分の牌id配列
+let melds = [];           // 副露 [{kind:'pon'|'chi'|'minkan'|'ankan', tile:牌id, tiles:[牌id,...]}]
+let winTile = null;       // あがり牌
 const slotsEl = document.getElementById("hand-slots");
 const tilesEl = document.getElementById("hand-tiles");
 const countEl = document.getElementById("hand-count");
 function isMenzenHand(){ return melds.every(m => m.kind === "ankan"); }
 function closedTarget(){ return 13 - melds.length * 3; }
-function redIdForBase(base){
-  if (base === 4) return 34;
-  if (base === 13) return 35;
-  if (base === 22) return 36;
-  return null;
-}
-function meldAkaCount(){
-  return melds.reduce((a, m) => a + (m.tiles || []).filter(isRed).length, 0);
-}
-function redAlreadyUsed(redId, exceptMeldIdx, exceptPos){
-  if (hand.some(id => id === redId)) return true;
-  return melds.some((m, mi) => (m.tiles || []).some((t, ti) => t === redId && !(mi === exceptMeldIdx && ti === exceptPos)));
-}
 function totalCountsAll(){
   const c = countsOf(hand);
   melds.forEach(m => {
-    if (m.kind === "chi") m.tiles.forEach(t => c[tileBase(t)]++);
+    if (m.kind === "chi") m.tiles.forEach(t => c[t]++);
     else if (m.kind === "ankan" || m.kind === "minkan") c[m.tile] += 4;
     else c[m.tile] += 3;
   });
   return c;
+}
+/* --- ドラの個数（赤ドラも含めた合計をプルダウンで選ぶ） --- */
+const doraCountSelect = document.getElementById("dora-count-select");
+for (let n = 0; n <= 24; n++) {
+  const o = document.createElement("option");
+  o.value = String(n); o.textContent = n + "枚";
+  doraCountSelect.appendChild(o);
+}
+doraCountSelect.addEventListener("change", renderHand);
+function countDora(){
+  return parseInt(doraCountSelect.value, 10) || 0;
 }
 function meldLabel(m){
   if (m.kind === "pon") return "ポン";
@@ -2510,7 +2505,7 @@ function setMeldArmed(kind){
   if (kind) {
     meldModeNote.hidden = false;
     meldModeNote.textContent = MELD_KIND_LABEL[kind] + "を登録します。パレットの牌をタップしてください" +
-      (kind === "chi" ? "（順子のいちばん小さい牌）" : "") + "。赤5で登録する場合は赤5の牌をタップします。もう一度ボタンを押すとやめられます。";
+      (kind === "chi" ? "（順子のいちばん小さい牌）" : "") + "。もう一度ボタンを押すとやめられます。";
   } else {
     meldModeNote.hidden = true;
     meldModeNote.textContent = "";
@@ -2523,43 +2518,22 @@ document.querySelectorAll(".meld-type-btn").forEach(b => {
     setMeldArmed(meldArmed === b.dataset.kind ? null : b.dataset.kind);
   });
 });
-function addMeldFromPalette(kind, tappedId){
-  const tile = tileBase(tappedId);
-  const tappedRed = isRed(tappedId);
+function addMeldFromPalette(kind, tile){
   const total = totalCountsAll();
   if (melds.length >= 4) { showMeldWarn("副露は4組までです。"); setMeldArmed(null); return; }
-  if (tappedRed && redAlreadyUsed(tappedId, -1, -1)) { showMeldWarn("その赤5はすでに使われています。"); return; }
   if (kind === "chi") {
     if (isHonor(tile) || numOf(tile) >= 8) { showMeldWarn("チーは順子のいちばん小さい牌（数牌の1〜7）をタップしてください。"); return; }
     if ([tile, tile+1, tile+2].some(t => total[t] >= 4)) { showMeldWarn("その順子は、すでに4枚使われている牌を含んでいるため追加できません。"); return; }
-    const tiles = [tile, tile+1, tile+2].map(t => (tappedRed && t === tile) ? tappedId : t);
-    melds.push({ kind, tile, tiles });
+    melds.push({ kind, tile, tiles: [tile, tile+1, tile+2] });
   } else if (kind === "pon") {
     if (total[tile] + 3 > 4) { showMeldWarn(tileName(tile) + "はすでに" + total[tile] + "枚使われているため、ポンできません（合計が4枚を超えます）。"); return; }
-    melds.push({ kind, tile, tiles: tappedRed ? [tappedId, tile, tile] : [tile, tile, tile] });
+    melds.push({ kind, tile, tiles: [tile, tile, tile] });
   } else {
     if (total[tile] + 4 > 4) { showMeldWarn(tileName(tile) + "はすでに使われているため、カンできません（4枚すべて必要です）。手牌にある場合は先に手牌から取り除いてください。"); return; }
-    melds.push({ kind, tile, tiles: tappedRed ? [tappedId, tile, tile, tile] : [tile, tile, tile, tile] });
+    melds.push({ kind, tile, tiles: [tile, tile, tile, tile] });
   }
   winTile = null;
   setMeldArmed(null);
-}
-function toggleMeldRed(meldIdx, pos){
-  const m = melds[meldIdx];
-  if (!m || !m.tiles || typeof m.tiles[pos] === "undefined") return;
-  const cur = m.tiles[pos];
-  const base = tileBase(cur);
-  if (isHonor(base) || numOf(base) !== 5) return;
-  showMeldWarn("");
-  if (isRed(cur)) {
-    m.tiles[pos] = base;
-  } else {
-    const redId = redIdForBase(base);
-    if (redId === null) return;
-    if (redAlreadyUsed(redId, meldIdx, pos)) { showMeldWarn("その赤5はすでに使われています。"); return; }
-    m.tiles[pos] = redId;
-  }
-  renderHand();
 }
 function renderMelds(){
   const badge = document.getElementById("menzen-badge");
@@ -2576,9 +2550,9 @@ function meldDisplayTiles(m){
 
 const paletteEl = document.getElementById("palette");
 const PALETTE = [
-  ["萬子", [0,1,2,3,4,34,5,6,7,8]],
-  ["筒子", [9,10,11,12,13,35,14,15,16,17]],
-  ["索子", [18,19,20,21,22,36,23,24,25,26]],
+  ["萬子", [0,1,2,3,4,5,6,7,8]],
+  ["筒子", [9,10,11,12,13,14,15,16,17]],
+  ["索子", [18,19,20,21,22,23,24,25,26]],
   ["字牌", [27,28,29,30,31,32,33]],
 ];
 PALETTE.forEach(([label, ids]) => {
@@ -2598,11 +2572,11 @@ PALETTE.forEach(([label, ids]) => {
   row.appendChild(tiles);
   paletteEl.appendChild(row);
 });
-function sortHand(){ hand.sort((a, b) => tileBase(a) - tileBase(b) || a - b); }
+function sortHand(){ hand.sort((a, b) => a - b); }
 function addTile(id){
   if (hand.length >= closedTarget()) return;
   const total = totalCountsAll();
-  if (total[tileBase(id)] >= 4) return;
+  if (total[id] >= 4) return;
   hand.push(id); sortHand(); renderHand();
 }
 function renderHand(){
@@ -2626,22 +2600,10 @@ function renderHand(){
     kind.className = "meld-kind";
     kind.textContent = meldLabel(m);
     group.appendChild(kind);
-    meldDisplayTiles(m).forEach((tid, tpos) => {
-      const base = tileBase(tid);
-      const isFive = !isHonor(base) && numOf(base) === 5;
-      if (isFive) {
-        const tb = document.createElement("button");
-        tb.type = "button"; tb.className = "meld-tile-btn";
-        tb.setAttribute("aria-label", tileName(tid) + (isRed(tid) ? "（赤5）を通常の5に戻す" : "を赤5に切り替える"));
-        tb.title = isRed(tid) ? "タップで通常の5に戻す" : "タップで赤5にする";
-        tb.innerHTML = tileHTML(tid, true);
-        tb.addEventListener("click", () => toggleMeldRed(midx, tpos));
-        group.appendChild(tb);
-      } else {
-        const s = document.createElement("span");
-        s.innerHTML = tileHTML(tid, true);
-        group.appendChild(s);
-      }
+    meldDisplayTiles(m).forEach(tid => {
+      const span = document.createElement("span");
+      span.innerHTML = tileHTML(tid, true);
+      group.appendChild(span);
     });
     const del = document.createElement("button");
     del.type = "button"; del.className = "meld-del-small";
@@ -2662,14 +2624,14 @@ function renderHand(){
   paletteEl.querySelectorAll(".pal-btn").forEach(b => {
     const id = parseInt(b.dataset.tile, 10);
     if (meldArmed) {
-      const t = tileBase(id);
+      const t = id;
       let dis = total[t] >= 4;
       if (meldArmed === "chi" && (isHonor(t) || numOf(t) >= 8 || total[t + 1] >= 4 || total[t + 2] >= 4)) dis = true;
       if (meldArmed === "pon" && total[t] + 3 > 4) dis = true;
       if ((meldArmed === "minkan" || meldArmed === "ankan") && total[t] + 4 > 4) dis = true;
       b.disabled = dis;
     } else {
-      b.disabled = n >= target || total[tileBase(id)] >= 4;
+      b.disabled = n >= target || total[id] >= 4;
     }
   });
   renderWaitsAndResult();
@@ -2718,18 +2680,19 @@ function renderWaitsAndResult(){
   const jikaze = parseInt(document.getElementById("cond-jikaze").value, 10);
   const tsumo = document.getElementById("cond-tsumo").value === "1";
   const tiles14 = hand.concat([winTile]);
-  const akaCount = hand.filter(isRed).length + meldAkaCount();
-  const res = evaluateHand(tiles14, { winTile, tsumo, bakaze, jikaze, akaCount, melds });
+  const doraCount = countDora();
+  const res = evaluateHand(tiles14, { winTile, tsumo, bakaze, jikaze, doraCount, melds });
   if (!res) {
     resultBody.innerHTML = '<p class="note" style="margin:0;">計算できませんでした。手牌を確認してください。</p>';
     return;
   }
-  if (res.yakuman === 0 && res.han === 0) {
-    resultBody.innerHTML = '<p class="note" style="margin:0;">役がありません。あがり牌や手牌を確認してください。</p>';
+  if (res.yakuman === 0 && res.yakuHan === 0) {
+    resultBody.innerHTML = '<p class="note" style="margin:0;">役がありません。' +
+      (doraCount > 0 ? "ドラだけではあがれません。" : "") + 'あがり牌や手牌を確認してください。</p>';
     return;
   }
   const yakuHtml = res.yaku.map(y =>
-    '<span class="yaku-chip' + (res.yakuman > 0 ? " yakuman" : "") + '">' + y.name + (res.yakuman > 0 ? "" : " " + y.han + "翻") + "</span>").join("");
+    '<span class="yaku-chip' + (res.yakuman > 0 ? " yakuman" : y.dora ? " dora" : "") + '">' + y.name + (res.yakuman > 0 ? "" : " " + y.han + "翻") + "</span>").join("");
   const meldText = melds.length ? " ／ 副露：" + melds.map(meldLabel).join("・") + (isMenzenHand() ? "（門前）" : "（リーチなし）") : " ／ 門前・リーチ";
   resultBody.innerHTML =
     '<div class="result-score">' + (res.limit ? res.limit + " " : "") + res.score.text + "</div>" +
